@@ -8,6 +8,8 @@ Extracts structured adverse-event cases from free-text reports with a language m
 
 The catalog is the only place a field is defined. Prompts, the model's response schema, validation and the UI all read it, so a field added to the catalog flows through without a code change.
 
+For how the parts fit together, what each class and function does, and how the UI talks to the backend, see [ARCHITECTURE.md](ARCHITECTURE.md).
+
 ## Provider and model
 
 **Google Gemini, `gemini-3.5-flash`**, which the API currently serves as `gemini-3.6-flash` (see `modelVersion` in `fixtures/`). `gemini-2.5-flash` is no longer offered to new API keys. The temperature stays at Gemini 3's default of 1.0, as Google advises. Reproducibility comes from the recorded fixtures.
@@ -202,4 +204,4 @@ Details are in [NOTES.md](NOTES.md#what-is-missing-or-would-come-next).
 - **Adding a provider takes a little code.** Switching between providers that already exist is configuration only (`intake.llm.provider`). A new provider needs an `LlmClient` implementation plus one branch in `config/IntakeConfiguration.java`.
 - **Reviews have no user identity or audit history.**
 
-See [NOTES.md](NOTES.md) for results, decisions and AI tool use, and [TESTING.md](TESTING.md) for how to check every feature.
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the code walkthrough, [NOTES.md](NOTES.md) for results, decisions and AI tool use, and [TESTING.md](TESTING.md) for how to check every feature.
